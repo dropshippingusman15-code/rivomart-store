@@ -2,6 +2,39 @@
   var WHATSAPP = "923420358586";
   var products = window.RIVOMART_PRODUCTS || [];
   var app = document.getElementById("app");
+  var sb = window.RIVOMART_SUPABASE || {};
+  var sbReady = !!(sb.url && sb.publishableKey);
+
+  function sbHeaders() {
+    return {
+      apikey: sb.publishableKey,
+      Authorization: "Bearer " + sb.publishableKey,
+      "Content-Type": "application/json"
+    };
+  }
+
+  // Load live products from Supabase when configured; local list is the fallback.
+  function loadProducts() {
+    if (!sbReady) return Promise.resolve();
+    return fetch(sb.url + "/rest/v1/products?select=slug,name,category,price,delivery,badge,description,emoji,image_url&active=eq.true&order=created_at.asc", {
+      headers: sbHeaders()
+    }).then(function (r) {
+      if (!r.ok) throw new Error("products " + r.status);
+      return r.json();
+    }).then(function (rows) {
+      if (Array.isArray(rows) && rows.length) products = rows;
+    }).catch(function () { /* keep local fallback */ });
+  }
+
+  // Save the order in Supabase first, then WhatsApp opens with the same order code.
+  function saveOrder(order) {
+    if (!sbReady) return Promise.resolve(false);
+    return fetch(sb.url + "/rest/v1/orders", {
+      method: "POST",
+      headers: Object.assign({}, sbHeaders(), { Prefer: "return=minimal" }),
+      body: JSON.stringify(order)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
 
   function rs(n) { return "Rs " + Number(n).toLocaleString("en-PK"); }
   function esc(s) {
@@ -66,6 +99,17 @@
       e.preventDefault();
       var f = new FormData(e.target);
       var orderId = "RM-" + Math.floor(100000 + Math.random() * 900000);
+      var order = {
+        order_code: orderId,
+        product_slug: p.slug,
+        product_name: p.name,
+        quantity: Number(f.get("qty")),
+        total: p.price * Number(f.get("qty")),
+        customer_name: f.get("name"),
+        phone: f.get("phone"),
+        city: f.get("city"),
+        address: f.get("address")
+      };
       var msg =
         "Assalam-o-Alaikum! RivoMart Order\n" +
         "Order ID: " + orderId + "\n" +
@@ -77,7 +121,8 @@
         "City: " + f.get("city") + "\n" +
         "Address: " + f.get("address") + "\n" +
         "Meherbani karke mera order confirm kar dein.";
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+      var waUrl = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+      saveOrder(order).then(function () { window.open(waUrl, "_blank"); });
     });
     window.scrollTo(0, 0);
   }
@@ -88,4 +133,5 @@
   }
   window.addEventListener("hashchange", route);
   route();
+  loadProducts().then(route);
 })();
