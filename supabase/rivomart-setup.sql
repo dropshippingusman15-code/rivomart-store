@@ -464,7 +464,7 @@ INSERT INTO public.products (title, slug, description, price, compare_at_price, 
 
 ('Beauty Face Sculpting Sleep Mask', 'beauty-face-sculpting-sleep-mask', 'Overnight face sculpting sleep mask for facial contouring. Comfortable design with skin-tightening properties.', 1100, 1600, 'https://cdn.shopify.com/s/files/1/0834/8011/7488/files/SnapInsta.to_496805577_17848860675462232_9120600452317347411_n.jpg?v=1777721469', false),
 
-('Door Window Sealing Strip Roll 5 Meter Buy 1 Get 1 Free', 'door-window-sealing-strip-roll-5-meter-buy-1-get-1-free', 'High-quality door and window sealing strip. 5 meter roll with buy 1 get 1 free offer. Weatherproof and durable.', 500, 800, 'https://cdn.shopify.com/s/files/1/0834/8011/7488/files/2026_04_23_dff3f99be64b5d3a3cc95ba3db4cc12b-Picsart-AiImageEnhancer.jpg?v=1778217855', true
+('Door Window Sealing Strip Roll 5 Meter Buy 1 Get 1 Free', 'door-window-sealing-strip-roll-5-meter-buy-1-get-1-free', 'High-quality door and window sealing strip. 5 meter roll with buy 1 get 1 free offer. Weatherproof and durable.', 500, 800, 'https://cdn.shopify.com/s/files/1/0834/8011/7488/files/2026_04_23_dff3f99be64b5d3a3cc95ba3db4cc12b-Picsart-AiImageEnhancer.jpg?v=1778217855', true)
 on conflict (slug) do nothing;
 
 -- Product image galleries (update_products_images.sql)
