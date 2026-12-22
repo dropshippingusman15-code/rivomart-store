@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-label="rivo-mart">
+  <!-- Cart + R mark in the original navy/orange style -->
+  <g>
+    <path d="M18 92h52l-6 10H30z" fill="#12284b"/>
+    <path d="M12 118h58l-6 10H22z" fill="#ff7a00"/>
+    <path d="M20 144h50l-6 10H30z" fill="#12284b"/>
+    <path d="M78 58h26c10 0 16 7 18 17l8 58h74l-8 24H112l-16-82H78z" fill="#12284b"/>
+    <path d="M150 44h44c34 0 54 18 54 44 0 20-12 36-32 43l38 52h-48l-34-48h-22v48h-40V44h40zm40 34v32h18c13 0 20-6 20-16s-7-16-20-16h-18z" transform="translate(18,-6) scale(0.92)" fill="#ff7a00"/>
+    <circle cx="132" cy="188" r="15" fill="#12284b"/>
+    <circle cx="196" cy="188" r="15" fill="#12284b"/>
+  </g>
+  <text x="292" y="152" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="800" font-style="italic" letter-spacing="-3">
+    <tspan fill="#12284b">rivo</tspan><tspan fill="#12284b">-</tspan><tspan fill="#ff7a00">mart</tspan>
+  </text>
+  <circle cx="342" cy="70" r="11" fill="#ff7a00"/>
+</svg>

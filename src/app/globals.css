@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #FF4D00;
+  --color-brand-hover: #e64500;
+  --color-brand-light: #fff3ee;
+  --color-accent: #2d2a75;
+  --color-foreground: #1A1A1A;
+  --color-background: #F4F4F4;
+  --font-sans: var(--font-inter, system-ui), sans-serif;
+  --font-montserrat: var(--font-montserrat), sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background, #F4F4F4);
+    --foreground: var(--color-foreground, #1A1A1A);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ── Announcement Bar Marquee ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Hero Slider ── */
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translateX(0); }
+  100% { transform: scale(1.08) translateX(-1%); }
+}
+.hero-slide-active .hero-bg {
+  animation: kenBurns 8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-slide-active .hero-text-1 { animation: fadeInUp 0.7s ease 0.2s both; }
+.hero-slide-active .hero-text-2 { animation: fadeInUp 0.7s ease 0.45s both; }
+.hero-slide-active .hero-text-3 { animation: fadeInUp 0.7s ease 0.65s both; }
+
+/* ── Slide fade transition ── */
+@keyframes slideFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.slide-enter { animation: slideFadeIn 0.8s ease forwards; }
+
+/* ── Feature strip icons pulse ── */
+@keyframes iconPop {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+
+/* ── Card hover lift ── */
+.product-card {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+.product-card .product-img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+.product-card .quick-buy {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.product-card:hover .quick-buy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Category card hover ── */
+.category-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+}
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(0,0,0,0.15);
+}
+.category-card .cat-img {
+  transition: transform 0.6s ease;
+}
+.category-card:hover .cat-img {
+  transform: scale(1.08);
+}
+.category-card .cat-overlay {
+  transition: background 0.4s ease;
+}
+.category-card:hover .cat-overlay {
+  background: color-mix(in srgb, var(--color-brand) 55%, transparent) !important;
+}
+
+/* ── Testimonial card ── */
+.testimonial-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.1);
+}
+
+/* ── Scroll reveal ── */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.reveal.visible {
+  animation: revealUp 0.7s ease forwards;
+}
+
+/* ── Buttons ── */
+a, button {
+  transition: all 0.2s ease;
+}
+button:active {
+  transform: scale(0.97);
+}
+.btn-brand {
+  background: var(--color-brand);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.8rem 2rem;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-brand:hover {
+  background: var(--color-brand-hover);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-brand) 35%, transparent);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  border: 2px solid var(--color-foreground);
+  color: var(--color-foreground);
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.btn-outline:hover {
+  background: var(--color-foreground);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ── Header scroll shadow ── */
+.header-scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+/* ── Slider dots ── */
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transition: background 0.3s ease, width 0.3s ease;
+  cursor: pointer;
+}
+.slider-dot.active {
+  background: var(--color-brand);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* ── Star rating ── */
+.star-filled { color: #FFB400; }
+.star-empty  { color: #e0e0e0; }
+
+/* ── Newsletter ── */
+.newsletter-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 20%, transparent);
+}
+
+/* ── Countdown timer ── */
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+.timer-block {
+  animation: timerPulse 2s ease-in-out infinite;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--color-brand); border-radius: 3px; }
+
+/* ── Brand strip ── */
+@keyframes brandSlide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.brand-track {
+  animation: brandSlide 20s linear infinite;
+}

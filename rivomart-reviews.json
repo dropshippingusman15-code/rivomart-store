@@ -1,0 +1,45 @@
+{
+  "count": 5,
+  "reviews": [
+    {
+      "uuid": "3743df2c-b104-4f71-9ed5-3df9ad42ed60",
+      "author_name": "atifaslam",
+      "rating": 5,
+      "comment": "quality bht achi hai aur performance excellent hai timely delivery mili highly recommend from RivoMart..... packing perfect",
+      "created_at": "2025-11-18T19:00:00.000Z",
+      "images": []
+    },
+    {
+      "uuid": "c532b751-7b28-44b9-96f9-ec5d6a035c78",
+      "author_name": "shahbazali",
+      "rating": 5,
+      "comment": "Kl order kia or aj received ho gya fast delivery quality b achi ha jasa dekha same wasa he thathanks for seller and RivoMart....",
+      "created_at": "2025-11-18T19:00:00.000Z",
+      "images": []
+    },
+    {
+      "uuid": "38f96ce6-43f2-4860-a3c5-7242cdc1671e",
+      "author_name": "aneeza",
+      "rating": 5,
+      "comment": "love it ❤️  will definately purchase it again\nPacking was reaaly good\nAnd seller communication is satisfactory \n100% recommended",
+      "created_at": "2025-11-10T19:00:00.000Z",
+      "images": []
+    },
+    {
+      "uuid": "2d97ba8f-f273-4425-ba82-2d0577a25535",
+      "author_name": "gani",
+      "rating": 5,
+      "comment": "original product zabardastttt packing honest seller mashallahhhh mashallahhhh comparative too.\nlazmi buy kijye mera second order bhi hey m fully satisfied",
+      "created_at": "2025-11-10T19:00:00.000Z",
+      "images": []
+    },
+    {
+      "uuid": "254ae8a6-9dfb-479f-908e-6082d317fcbd",
+      "author_name": "inhal",
+      "rating": 5,
+      "comment": "Daily use ke liye perfect product hai\nOriginal aur safe formula hai\nUse karne ke baad satisfaction mili\nHighly recommend har buyer ke liye",
+      "created_at": "2025-11-10T19:00:00.000Z",
+      "images": []
+    }
+  ]
+}

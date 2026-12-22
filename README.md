@@ -1,37 +1,39 @@
 # RivoMart
 
-RivoMart is a separate online store for Pakistan. This repository does not change any older store.
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-- Orders go to WhatsApp: **0342-0358586**
-- Cash on Delivery across Pakistan
-- Every product has its own clean link for ads: `#/product/<slug>`
-- Simple order form: Name, Phone, City, Address, Quantity
+## Getting Started
 
-## Database (Supabase)
-
-Products and orders live in Supabase:
-
-- `supabase/schema.sql` creates the `products` and `orders` tables with Row Level
-  Security: customers can read active products and place orders, but cannot read orders.
-- `supabase-config.js` holds the project URL and the **publishable (anon) key only**.
-  Never put the secret / service_role key in this repo.
-- An order is saved to Supabase first, then WhatsApp opens with the same order code.
-- If Supabase is not configured, the store falls back to the local list in `products.js`.
-
-## Add a product
-
-Add a row to the `products` table in Supabase (real name, real price, unique `slug`),
-or edit `products.js` for the local fallback list.
-Only list real products — no fake discounts, no fake claims.
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder:
+First, run the development server:
 
 ```bash
-python3 -m http.server 8000
+npm run dev
+# or
+
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Deploy
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-This is a static site. It can be deployed as-is on Vercel, Netlify or GitHub Pages.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
